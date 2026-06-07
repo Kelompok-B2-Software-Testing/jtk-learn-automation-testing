@@ -1,0 +1,14 @@
+target/
+*.class
+.idea/
+*.iml
+*.log
+test-output/
+chromedriver
+geckodriver
+.DS_Store
+*.DS_Store
+.env
+*.env
+AGENTS.md
+CONTRIBUTING.md

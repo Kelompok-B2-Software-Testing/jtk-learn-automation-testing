@@ -1,0 +1,25 @@
+package com.jtklearn.runner;
+
+import io.cucumber.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
+import org.junit.runner.RunWith;
+
+@RunWith(Cucumber.class)
+@CucumberOptions(
+    features = "src/test/resources/features",
+    glue = {
+        "com.jtklearn.steps.ais",
+        "com.jtklearn.steps.krisna",
+        "com.jtklearn.steps.bimo",
+        "com.jtklearn.hooks"
+    },
+    plugin = {
+        "pretty",
+        "html:target/cucumber-reports/cucumber.html",
+        "json:target/cucumber-reports/cucumber.json",
+        "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"
+    },
+    monochrome = true
+)
+public class TestRunner {
+}
