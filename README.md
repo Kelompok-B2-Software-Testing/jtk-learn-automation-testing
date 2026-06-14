@@ -106,9 +106,10 @@ jtk-learn-automation-testing/
         │           │   ├── ais/
         │           │   │   ├── LoginPositiveSteps.java
         │           │   │   └── README.md
-        │           │   ├── krisna/
-        │           │   │   ├── LoginNegativeSteps.java
-        │           │   │   └── README.md
+│               │   ├── krisna/
+│               │   │   ├── LoginNegativeSteps.java
+│               │   │   ├── QuizHistorySteps.java
+│               │   │   └── README.md
         │           │   └── bimo/
         │           │       ├── LogoutSteps.java
         │           │       └── QuizHistorySteps.java
@@ -124,6 +125,7 @@ jtk-learn-automation-testing/
                 │   └── README.md
                 ├── krisna/
                 │   ├── login_negative.feature
+                │   ├── quiz_history.feature
                 │   └── README.md
                 └── bimo/
                     ├── logout.feature
@@ -135,13 +137,13 @@ jtk-learn-automation-testing/
 ## Test Cases Covered
 
 | TC ID | Anggota | Feature | Deskripsi | Status |
-|---|---|---|---|---|
+|---|---|---|---|---|---|
 | TC 0.0.1 | Ais | Login Positive | Login berhasil dengan kredensial valid | ✅ Implemented |
 | TC 0.0.2 | Krisna | Login Negative | Login gagal dengan username tidak terdaftar | ✅ Implemented |
 | TC 2.0.1 | Bimo | Logout | Memverifikasi fungsi logout berhasil dilakukan | ✅ Implemented |
 | TC 10 | Bimo | Quiz History | Memverifikasi fungsi navigasi tombol "Lihat Detail" | ✅ Implemented |
+| TC-030-05 | Krisna | Quiz History | Memverifikasi kebenaran data agregasi pada halaman inisialisasi | ✅ Implemented |
 | TBD | Ais | Fungsional (TBD) | Test case fungsional belum ditentukan | ⏳ Placeholder |
-| TBD | Krisna | Fungsional (TBD) | Test case fungsional belum ditentukan | ⏳ Placeholder |
 
 ---
 
