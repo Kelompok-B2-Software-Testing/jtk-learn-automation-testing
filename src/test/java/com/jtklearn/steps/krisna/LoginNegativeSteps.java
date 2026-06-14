@@ -26,11 +26,13 @@ public class LoginNegativeSteps {
         loginPage.enterPassword(password);
     }
 
-    @Then("Sistem menampilkan pesan notifikasi login gagal")
-    public void systemDisplaysLoginFailedNotification() {
-        String errorMessage = loginPage.getErrorMessage();
-        Assert.assertNotNull("Error message should be displayed", errorMessage);
-        Assert.assertFalse("Error message should not be empty", errorMessage.isEmpty());
+    @Then("Sistem menampilkan pesan notifikasi {string}")
+    public void systemDisplaysLoginFailedNotification(String expectedMessage) {
+        String actualMessage = loginPage.getErrorMessage();
+        Assert.assertNotNull("Error message should be displayed", actualMessage);
+        Assert.assertFalse("Error message should not be empty", actualMessage.isEmpty());
+        Assert.assertTrue("Expected error message to contain: " + expectedMessage + ", but got: " + actualMessage,
+                actualMessage.contains(expectedMessage));
     }
 
     @And("User tetap berada di halaman login")

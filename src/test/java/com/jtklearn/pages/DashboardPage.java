@@ -1,5 +1,6 @@
 package com.jtklearn.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -12,29 +13,18 @@ import java.time.Duration;
 /**
  * Page Object for JTKLearn Dashboard Page.
  * This page is displayed after a successful login.
+ *
+ * Note: JTKLearn is a React SPA. After login, user is redirected
+ * to /dashboard-pengajar or /dashboard-pelajar based on role.
  */
 public class DashboardPage {
 
     private WebDriver driver;
     private WebDriverWait wait;
 
-    private static final String DASHBOARD_URL = "https://polban-space.cloudias79.com/jtk-learn/my/";
-
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(css = ".usermenu .login")
-    private WebElement profileMenuIcon;
-
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(css = "h1.h2")
-    private WebElement pageHeading;
-
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(css = "nav.navbar")
-    private WebElement navbar;
-
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(linkText = "Log out")
-    private WebElement logoutButton;
+    private static final By NAVBAR = By.cssSelector("nav.navbar");
+    private static final By LOGOUT_BUTTON = By.xpath("//button[contains(text(), 'Keluar')]");
+    private static final By PROFILE_MENU = By.cssSelector("li.nav-name.dropdown a.nav-link");
 
     public DashboardPage(WebDriver driver) {
         this.driver = driver;
@@ -44,12 +34,12 @@ public class DashboardPage {
 
     /**
      * Check if the Dashboard page is displayed.
-     * @return true if the dashboard heading or navbar is visible
+     * @return true if the dashboard navbar is visible
      */
     public boolean isDisplayed() {
         try {
-            wait.until(ExpectedConditions.visibilityOf(navbar));
-            return navbar.isDisplayed();
+            wait.until(ExpectedConditions.visibilityOfElementLocated(NAVBAR));
+            return driver.findElement(NAVBAR).isDisplayed();
         } catch (Exception e) {
             return false;
         }
@@ -59,16 +49,16 @@ public class DashboardPage {
      * Click the profile menu icon to reveal user menu options.
      */
     public void clickProfileMenu() {
-        wait.until(ExpectedConditions.elementToBeClickable(profileMenuIcon));
-        profileMenuIcon.click();
+        WebElement profileMenu = wait.until(ExpectedConditions.elementToBeClickable(PROFILE_MENU));
+        profileMenu.click();
     }
 
     /**
      * Click the Logout button from the user menu.
      */
     public void clickLogoutButton() {
-        wait.until(ExpectedConditions.elementToBeClickable(logoutButton));
-        logoutButton.click();
+        WebElement logoutBtn = wait.until(ExpectedConditions.elementToBeClickable(LOGOUT_BUTTON));
+        logoutBtn.click();
     }
 
     /**
@@ -76,14 +66,14 @@ public class DashboardPage {
      * @return the page title
      */
     public String getPageTitle() {
-        wait.until(ExpectedConditions.visibilityOf(pageHeading));
-        return pageHeading.getText();
+        WebElement heading = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("h5.card-title")));
+        return heading.getText();
     }
 
     /**
      * Navigate directly to the dashboard URL.
      */
     public void navigateTo() {
-        driver.get(DASHBOARD_URL);
+        driver.get("https://polban-space.cloudias79.com/jtk-learn/dashboard-pelajar");
     }
 }

@@ -1,5 +1,6 @@
 package com.jtklearn.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -12,6 +13,9 @@ import java.time.Duration;
 /**
  * Page Object for JTKLearn Login Page.
  * URL: https://polban-space.cloudias79.com/jtk-learn/
+ *
+ * Note: JTKLearn is a React SPA. Form fields are rendered dynamically
+ * without static IDs. Locators use placeholder text / CSS class instead.
  */
 public class LoginPage {
 
@@ -20,21 +24,10 @@ public class LoginPage {
 
     private static final String LOGIN_URL = "https://polban-space.cloudias79.com/jtk-learn/login/index.php";
 
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(id = "username")
-    private WebElement usernameField;
-
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(id = "password")
-    private WebElement passwordField;
-
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(id = "loginbtn")
-    private WebElement loginButton;
-
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(css = ".loginerrors .alert")
-    private WebElement errorMessage;
+    private static final By EMAIL_FIELD = By.cssSelector("input.form-control[type='email']");
+    private static final By PASSWORD_FIELD = By.cssSelector("input.form-control[type='password']");
+    private static final By LOGIN_BUTTON = By.cssSelector("button.btn-danger.fw-bold[type='submit']");
+    private static final By ERROR_CONTAINER = By.cssSelector(".swal2-popup .swal2-html-container");
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
@@ -47,17 +40,17 @@ public class LoginPage {
      */
     public void navigateTo() {
         driver.get(LOGIN_URL);
-        wait.until(ExpectedConditions.visibilityOf(usernameField));
+        wait.until(ExpectedConditions.presenceOfElementLocated(EMAIL_FIELD));
     }
 
     /**
-     * Enter username into the username field.
-     * @param username the username to enter
+     * Enter email into the email field.
+     * @param username the email to enter
      */
     public void enterUsername(String username) {
-        wait.until(ExpectedConditions.visibilityOf(usernameField));
-        usernameField.clear();
-        usernameField.sendKeys(username);
+        WebElement emailField = wait.until(ExpectedConditions.visibilityOfElementLocated(EMAIL_FIELD));
+        emailField.clear();
+        emailField.sendKeys(username);
     }
 
     /**
@@ -65,7 +58,7 @@ public class LoginPage {
      * @param password the password to enter
      */
     public void enterPassword(String password) {
-        wait.until(ExpectedConditions.visibilityOf(passwordField));
+        WebElement passwordField = wait.until(ExpectedConditions.visibilityOfElementLocated(PASSWORD_FIELD));
         passwordField.clear();
         passwordField.sendKeys(password);
     }
@@ -74,17 +67,17 @@ public class LoginPage {
      * Click the login button.
      */
     public void clickLoginButton() {
-        wait.until(ExpectedConditions.elementToBeClickable(loginButton));
+        WebElement loginButton = wait.until(ExpectedConditions.elementToBeClickable(LOGIN_BUTTON));
         loginButton.click();
     }
 
     /**
-     * Get the error message displayed on login failure.
+     * Get the error message displayed on login failure (SweetAlert).
      * @return the error message text
      */
     public String getErrorMessage() {
-        wait.until(ExpectedConditions.visibilityOf(errorMessage));
-        return errorMessage.getText();
+        WebElement errorEl = wait.until(ExpectedConditions.visibilityOfElementLocated(ERROR_CONTAINER));
+        return errorEl.getText();
     }
 
     /**
@@ -93,8 +86,8 @@ public class LoginPage {
      */
     public boolean isLoginPageDisplayed() {
         try {
-            wait.until(ExpectedConditions.visibilityOf(usernameField));
-            return usernameField.isDisplayed();
+            wait.until(ExpectedConditions.presenceOfElementLocated(EMAIL_FIELD));
+            return driver.findElement(EMAIL_FIELD).isDisplayed();
         } catch (Exception e) {
             return false;
         }
