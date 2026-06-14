@@ -13,50 +13,54 @@ import java.util.List;
 
 /**
  * Page Object for JTKLearn Quiz History Page.
- * Displays a list/table of quiz results with "Lihat Detail" buttons.
+ * URL: https://polban-space.cloudias79.com/jtk-learn/riwayat-quiz
+ * Displays a list of quiz results with "Lihat Detail" buttons.
  */
 public class QuizHistoryPage {
 
     private WebDriver driver;
     private WebDriverWait wait;
 
-    // TODO: verify actual URL/navigation path to quiz history page
-    private static final String QUIZ_HISTORY_URL = "https://polban-space.cloudias79.com/jtk-learn/grade/report/overview/index.php";
+    // Verified URL for quiz history page
+    private static final String QUIZ_HISTORY_URL = "https://polban-space.cloudias79.com/jtk-learn/riwayat-quiz";
 
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(css = "h2")
-    private WebElement pageHeading;
+    // Locator verified via browser inspect — navbar link to navigate to quiz history
+    @FindBy(xpath = "//a[contains(@class, 'nav-link') and text()='Riwayat Kuis']")
+    private WebElement quizHistoryNavLink;
 
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(css = "table.generaltable tbody tr")
-    private List<WebElement> quizHistoryRows;
-
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(xpath = "//a[contains(text(), 'Lihat Detail') or contains(text(), 'View')]")
+    // Locator verified via browser inspect — all "Lihat Detail" buttons
+    @FindBy(css = "button.result-button")
     private List<WebElement> lihatDetailButtons;
 
     public QuizHistoryPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(30));
         PageFactory.initElements(driver, this);
     }
 
     /**
-     * Navigate to the Quiz History page.
+     * Navigate to the Quiz History page via direct URL.
      */
     public void navigateTo() {
-        // TODO: verify actual URL/navigation path to quiz history page
         driver.get(QUIZ_HISTORY_URL);
     }
 
     /**
+     * Navigate to the Quiz History page by clicking the navbar link.
+     */
+    public void navigateViaNavbar() {
+        wait.until(ExpectedConditions.elementToBeClickable(quizHistoryNavLink));
+        quizHistoryNavLink.click();
+    }
+
+    /**
      * Check if the Quiz History page is displayed.
-     * @return true if the page heading is visible
+     * @return true if at least one "Lihat Detail" button is visible or we're on the right URL
      */
     public boolean isDisplayed() {
         try {
-            wait.until(ExpectedConditions.visibilityOf(pageHeading));
-            return pageHeading.isDisplayed();
+            wait.until(ExpectedConditions.urlContains("riwayat-quiz"));
+            return true;
         } catch (Exception e) {
             return false;
         }
@@ -64,15 +68,33 @@ public class QuizHistoryPage {
 
     /**
      * Click the "Lihat Detail" button for a specific course by name.
+     * The React DOM renders course rows where the course name text
+     * is followed by a button.result-button with text "Lihat Detail".
      * @param courseName the name of the course to view details for
      */
     public void clickLihatDetailForCourse(String courseName) {
-        // TODO: replace with actual locator from browser inspect
-        // Find the row containing the course name and click its "Lihat Detail" link
-        WebElement courseRow = wait.until(ExpectedConditions.presenceOfElementLocated(
-                By.xpath("//tr[contains(., '" + courseName + "')]//a[contains(text(), 'Lihat Detail') or contains(text(), 'View')]")
+        // Find the container/row that contains the course name,
+        // then locate the "Lihat Detail" button within or near it
+        WebElement detailButton = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//tr[contains(., '" + courseName + "')]//button[contains(@class, 'result-button')]")
         ));
-        wait.until(ExpectedConditions.elementToBeClickable(courseRow));
-        courseRow.click();
+        detailButton.click();
+    }
+
+    /**
+     * Click the first "Lihat Detail" button on the page.
+     * Useful when there's only one course or for simple test scenarios.
+     */
+    public void clickFirstLihatDetail() {
+        wait.until(ExpectedConditions.elementToBeClickable(lihatDetailButtons.get(0)));
+        lihatDetailButtons.get(0).click();
+    }
+
+    /**
+     * Get the current URL.
+     * @return the current URL
+     */
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
     }
 }

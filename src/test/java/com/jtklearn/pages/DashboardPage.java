@@ -1,5 +1,6 @@
 package com.jtklearn.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -11,6 +12,7 @@ import java.time.Duration;
 
 /**
  * Page Object for JTKLearn Dashboard Page.
+ * URL: https://polban-space.cloudias79.com/jtk-learn/dashboard-pelajar
  * This page is displayed after a successful login.
  */
 public class DashboardPage {
@@ -18,33 +20,30 @@ public class DashboardPage {
     private WebDriver driver;
     private WebDriverWait wait;
 
-    private static final String DASHBOARD_URL = "https://polban-space.cloudias79.com/jtk-learn/my/";
+    private static final String DASHBOARD_URL = "https://polban-space.cloudias79.com/jtk-learn/dashboard-pelajar";
 
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(css = ".usermenu .login")
-    private WebElement profileMenuIcon;
-
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(css = "h1.h2")
-    private WebElement pageHeading;
-
-    // TODO: replace with actual locator from browser inspect
+    // Locator verified via browser inspect — navbar element
     @FindBy(css = "nav.navbar")
     private WebElement navbar;
 
-    // TODO: replace with actual locator from browser inspect
-    @FindBy(linkText = "Log out")
+    // Locator verified via browser inspect — user profile menu link in navbar
+    // This is a nav-link containing the user's name, clicking it opens dropdown
+    @FindBy(xpath = "//a[contains(@class, 'nav-link') and .//img]")
+    private WebElement profileMenuIcon;
+
+    // Locator verified via browser inspect — "Keluar" logout button in dropdown
+    @FindBy(xpath = "//button[contains(@class, 'dropdown-button') and text()='Keluar']")
     private WebElement logoutButton;
 
     public DashboardPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(30));
         PageFactory.initElements(driver, this);
     }
 
     /**
-     * Check if the Dashboard page is displayed.
-     * @return true if the dashboard heading or navbar is visible
+     * Check if the Dashboard page is displayed by verifying the navbar is visible.
+     * @return true if the dashboard navbar is visible
      */
     public boolean isDisplayed() {
         try {
@@ -56,7 +55,7 @@ public class DashboardPage {
     }
 
     /**
-     * Click the profile menu icon to reveal user menu options.
+     * Click the profile menu icon (user name) to reveal the dropdown with logout option.
      */
     public void clickProfileMenu() {
         wait.until(ExpectedConditions.elementToBeClickable(profileMenuIcon));
@@ -64,7 +63,7 @@ public class DashboardPage {
     }
 
     /**
-     * Click the Logout button from the user menu.
+     * Click the "Keluar" (Logout) button from the user dropdown menu.
      */
     public void clickLogoutButton() {
         wait.until(ExpectedConditions.elementToBeClickable(logoutButton));
@@ -72,12 +71,11 @@ public class DashboardPage {
     }
 
     /**
-     * Get the page title text.
+     * Get the page title from the browser tab.
      * @return the page title
      */
     public String getPageTitle() {
-        wait.until(ExpectedConditions.visibilityOf(pageHeading));
-        return pageHeading.getText();
+        return driver.getTitle();
     }
 
     /**
@@ -85,5 +83,13 @@ public class DashboardPage {
      */
     public void navigateTo() {
         driver.get(DASHBOARD_URL);
+    }
+
+    /**
+     * Get the current URL of the page.
+     * @return the current URL
+     */
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
     }
 }

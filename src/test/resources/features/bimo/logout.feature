@@ -10,7 +10,7 @@ Feature: Logout
     Given User telah login dengan akun yang valid
     And User berada di halaman Dashboard
     When User mengklik ikon profil atau menu navigasi di pojok kanan atas
-    And User mengklik tombol "Log out"
+    And User mengklik tombol "Keluar"
     Then Sesi pengguna berhasil diakhiri
     And Sistem menampilkan kembali halaman login JTKLearn
     And User tidak dapat mengakses halaman dashboard tanpa login ulang

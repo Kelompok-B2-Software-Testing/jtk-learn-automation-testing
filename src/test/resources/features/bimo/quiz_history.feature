@@ -9,5 +9,5 @@ Feature: Quiz Results History
   Scenario: TC 10 – Memverifikasi fungsi navigasi tombol "Lihat Detail"
     Given User telah login dengan akun yang valid
     And User berada di halaman inisialisasi riwayat kuis
-    When User mengklik tombol "Lihat Detail" pada baris "Kursus Pengajar5"
-    Then Sistem berpindah ke halaman Detail Riwayat Kuis untuk "Kursus Pengajar5"
+    When User mengklik tombol "Lihat Detail" pada baris "Cara berkokok yang benar"
+    Then Sistem berpindah ke halaman Detail Riwayat Kuis untuk "Cara berkokok yang benar"

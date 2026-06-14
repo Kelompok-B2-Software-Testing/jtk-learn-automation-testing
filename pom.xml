@@ -126,6 +126,9 @@
                             <includes>
                                 <include>**/TestRunner.java</include>
                             </includes>
+                            <systemPropertyVariables>
+                                <cucumber.features>src/test/resources/features/bimo</cucumber.features>
+                            </systemPropertyVariables>
                         </configuration>
                     </plugin>
                 </plugins>
